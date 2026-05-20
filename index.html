@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTM Test Page - GTM-MTG77JKJ</title>
+  <meta name="description" content="Test page for Google Tag Manager integration with div, link, and button elements">
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MTG77JKJ');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0f0f13;
+      --bg-card: rgba(255, 255, 255, 0.04);
+      --bg-card-hover: rgba(255, 255, 255, 0.08);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-primary: #f0f0f5;
+      --text-secondary: #8a8a9a;
+      --accent-blue: #5b8af5;
+      --accent-purple: #a78bfa;
+      --accent-green: #34d399;
+      --accent-orange: #fb923c;
+      --accent-pink: #f472b6;
+      --radius: 14px;
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Background Gradient */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at 30% 20%, rgba(91, 138, 245, 0.08) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, rgba(167, 139, 250, 0.06) 0%, transparent 50%);
+      z-index: -1;
+      animation: bgShift 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgShift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-5%, 3%); }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .header__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(91, 138, 245, 0.12);
+      border: 1px solid rgba(91, 138, 245, 0.2);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-blue);
+      margin-bottom: 20px;
+    }
+
+    .header__badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.4); }
+      50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+    }
+
+    .header h1 {
+      font-size: 36px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-blue) 50%, var(--accent-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .header p {
+      color: var(--text-secondary);
+      font-size: 16px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .header code {
+      background: rgba(91, 138, 245, 0.15);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 14px;
+      color: var(--accent-blue);
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section__title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      padding-left: 4px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .card__header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .card__icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .card__icon--div {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(167, 139, 250, 0.05));
+      border: 1px solid rgba(167, 139, 250, 0.2);
+    }
+
+    .card__icon--link {
+      background: linear-gradient(135deg, rgba(91, 138, 245, 0.2), rgba(91, 138, 245, 0.05));
+      border: 1px solid rgba(91, 138, 245, 0.2);
+    }
+
+    .card__icon--button {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(52, 211, 153, 0.05));
+      border: 1px solid rgba(52, 211, 153, 0.2);
+    }
+
+    .card__label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-left: auto;
+    }
+
+    .card__label--div {
+      background: rgba(167, 139, 250, 0.12);
+      color: var(--accent-purple);
+    }
+
+    .card__label--link {
+      background: rgba(91, 138, 245, 0.12);
+      color: var(--accent-blue);
+    }
+
+    .card__label--button {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--accent-green);
+    }
+
+    .card__title {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .card__desc {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    /* Div Elements */
+    .test-div {
+      padding: 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .test-div--banner {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.15), rgba(91, 138, 245, 0.1));
+      border: 1px solid rgba(167, 139, 250, 0.2);
+      color: var(--accent-purple);
+    }
+
+    .test-div--banner:hover {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.25), rgba(91, 138, 245, 0.2));
+      transform: scale(1.01);
+    }
+
+    .test-div--cta {
+      background: linear-gradient(135deg, rgba(251, 146, 60, 0.15), rgba(244, 114, 182, 0.1));
+      border: 1px solid rgba(251, 146, 60, 0.2);
+      color: var(--accent-orange);
+      margin-top: 12px;
+    }
+
+    .test-div--cta:hover {
+      background: linear-gradient(135deg, rgba(251, 146, 60, 0.25), rgba(244, 114, 182, 0.2));
+      transform: scale(1.01);
+    }
+
+    /* Link Elements */
+    .test-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .test-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      background: rgba(91, 138, 245, 0.06);
+      border: 1px solid rgba(91, 138, 245, 0.1);
+      transition: all 0.25s ease;
+    }
+
+    .test-link:hover {
+      background: rgba(91, 138, 245, 0.14);
+      border-color: rgba(91, 138, 245, 0.25);
+      transform: translateX(4px);
+    }
+
+    .test-link .arrow {
+      margin-left: auto;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: all 0.25s ease;
+    }
+
+    .test-link:hover .arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Button Elements */
+    .test-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .test-btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .test-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .test-btn:hover::after {
+      opacity: 1;
+    }
+
+    .test-btn--primary {
+      background: linear-gradient(135deg, #5b8af5, #4a6cf7);
+      color: white;
+      box-shadow: 0 4px 16px rgba(91, 138, 245, 0.3);
+    }
+
+    .test-btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(91, 138, 245, 0.4);
+    }
+
+    .test-btn--secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .test-btn--secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .test-btn--success {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: #064e3b;
+      box-shadow: 0 4px 16px rgba(52, 211, 153, 0.3);
+    }
+
+    .test-btn--success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(52, 211, 153, 0.4);
+    }
+
+    .test-btn--danger {
+      background: linear-gradient(135deg, #f87171, #ef4444);
+      color: white;
+      box-shadow: 0 4px 16px rgba(248, 113, 113, 0.3);
+    }
+
+    .test-btn--danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(248, 113, 113, 0.4);
+    }
+
+    .test-btn--outline {
+      background: transparent;
+      color: var(--accent-purple);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+
+    .test-btn--outline:hover {
+      background: rgba(167, 139, 250, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* DataLayer Log */
+    .log-section {
+      margin-top: 48px;
+    }
+
+    .log-panel {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .log-panel__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .log-panel__title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .log-panel__title .count {
+      background: rgba(91, 138, 245, 0.15);
+      color: var(--accent-blue);
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-size: 11px;
+    }
+
+    .log-panel__clear {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.2);
+      color: #f87171;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .log-panel__clear:hover {
+      background: rgba(248, 113, 113, 0.2);
+    }
+
+    .log-panel__body {
+      padding: 16px 20px;
+      max-height: 350px;
+      overflow-y: auto;
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: 12.5px;
+      line-height: 1.8;
+    }
+
+    .log-panel__body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .log-panel__body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .log-panel__body::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+    }
+
+    .log-entry {
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      animation: logIn 0.3s ease;
+    }
+
+    .log-entry:hover {
+      border-color: var(--border-color);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    @keyframes logIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .log-entry__time {
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+
+    .log-entry__event {
+      color: var(--accent-green);
+    }
+
+    .log-entry__data {
+      color: var(--accent-blue);
+    }
+
+    .log-empty {
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 32px;
+      font-size: 13px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MTG77JKJ"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header__badge">
+        <span class="dot"></span>
+        GTM Active
+      </div>
+      <h1>GTM Test Page</h1>
+      <p>Test tracking trên các element types khác nhau với container <code>GTM-MTG77JKJ</code></p>
+    </header>
+
+    <!-- DIV Section -->
+    <section class="section">
+      <div class="section__title">📦 Div Elements</div>
+      <div class="card">
+        <div class="card__header">
+          <div class="card__icon card__icon--div">📦</div>
+          <div>
+            <div class="card__title">Clickable Div Elements</div>
+          </div>
+          <span class="card__label card__label--div">&lt;div&gt;</span>
+        </div>
+        <p class="card__desc">Click vào các div bên dưới để test tracking event trên element &lt;div&gt;</p>
+
+        <div
+          id="div-banner-promo"
+          class="test-div test-div--banner"
+          data-track="div_banner_click"
+          data-track-category="promotion"
+          data-track-label="banner_promo"
+          onclick="logEvent('div_click', {element: 'banner', id: 'div-banner-promo'})"
+        >
+          🎉 Banner Khuyến Mãi — Click để xem chi tiết
+        </div>
+
+        <div
+          id="div-cta-signup"
+          class="test-div test-div--cta"
+          data-track="div_cta_click"
+          data-track-category="engagement"
+          data-track-label="cta_signup"
+          onclick="logEvent('div_click', {element: 'cta', id: 'div-cta-signup'})"
+        >
+          🚀 Đăng ký ngay — Nhận ưu đãi đặc biệt
+        </div>
+      </div>
+    </section>
+
+    <!-- Link Section -->
+    <section class="section">
+      <div class="section__title">🔗 Link Elements</div>
+      <div class="card">
+        <div class="card__header">
+          <div class="card__icon card__icon--link">🔗</div>
+          <div>
+            <div class="card__title">Anchor Link Elements</div>
+          </div>
+          <span class="card__label card__label--link">&lt;a&gt;</span>
+        </div>
+        <p class="card__desc">Click vào các link bên dưới để test tracking event trên element &lt;a&gt;</p>
+
+        <div class="test-links">
+          <a
+            id="link-homepage"
+            class="test-link"
+            href="#homepage"
+            data-track="link_click"
+            data-track-category="navigation"
+            data-track-label="homepage"
+            onclick="logEvent('link_click', {element: 'link', id: 'link-homepage', label: 'Homepage'})"
+          >
+            🏠 Trang chủ
+            <span class="arrow">→</span>
+          </a>
+
+          <a
+            id="link-product"
+            class="test-link"
+            href="#product"
+            data-track="link_click"
+            data-track-category="navigation"
+            data-track-label="product"
+            onclick="logEvent('link_click', {element: 'link', id: 'link-product', label: 'Product'})"
+          >
+            📦 Sản phẩm
+            <span class="arrow">→</span>
+          </a>
+
+          <a
+            id="link-external"
+            class="test-link"
+            href="https://www.google.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="link_click"
+            data-track-category="outbound"
+            data-track-label="google_external"
+            onclick="logEvent('link_click', {element: 'link', id: 'link-external', label: 'External - Google'})"
+          >
+            🌐 External Link (Google)
+            <span class="arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Button Section -->
+    <section class="section">
+      <div class="section__title">🖱️ Button Elements</div>
+      <div class="card">
+        <div class="card__header">
+          <div class="card__icon card__icon--button">🖱️</div>
+          <div>
+            <div class="card__title">Button Elements</div>
+          </div>
+          <span class="card__label card__label--button">&lt;button&gt;</span>
+        </div>
+        <p class="card__desc">Click vào các button bên dưới để test tracking event trên element &lt;button&gt;</p>
+
+        <div class="test-buttons">
+          <button
+            id="btn-submit"
+            class="test-btn test-btn--primary"
+            data-track="button_click"
+            data-track-category="form"
+            data-track-label="submit"
+            onclick="logEvent('button_click', {element: 'button', id: 'btn-submit', label: 'Submit'})"
+          >
+            Submit Form
+          </button>
+
+          <button
+            id="btn-cancel"
+            class="test-btn test-btn--secondary"
+            data-track="button_click"
+            data-track-category="form"
+            data-track-label="cancel"
+            onclick="logEvent('button_click', {element: 'button', id: 'btn-cancel', label: 'Cancel'})"
+          >
+            Cancel
+          </button>
+
+          <button
+            id="btn-add-to-cart"
+            class="test-btn test-btn--success"
+            data-track="button_click"
+            data-track-category="ecommerce"
+            data-track-label="add_to_cart"
+            onclick="logEvent('button_click', {element: 'button', id: 'btn-add-to-cart', label: 'Add to Cart'})"
+          >
+            🛒 Add to Cart
+          </button>
+
+          <button
+            id="btn-delete"
+            class="test-btn test-btn--danger"
+            data-track="button_click"
+            data-track-category="action"
+            data-track-label="delete"
+            onclick="logEvent('button_click', {element: 'button', id: 'btn-delete', label: 'Delete'})"
+          >
+            🗑️ Delete
+          </button>
+
+          <button
+            id="btn-learn-more"
+            class="test-btn test-btn--outline"
+            data-track="button_click"
+            data-track-category="engagement"
+            data-track-label="learn_more"
+            onclick="logEvent('button_click', {element: 'button', id: 'btn-learn-more', label: 'Learn More'})"
+          >
+            Learn More
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DataLayer Log -->
+    <section class="log-section">
+      <div class="section__title">📋 DataLayer Event Log</div>
+      <div class="log-panel">
+        <div class="log-panel__header">
+          <div class="log-panel__title">
+            Events
+            <span class="count" id="log-count">0</span>
+          </div>
+          <button class="log-panel__clear" onclick="clearLog()">Clear Log</button>
+        </div>
+        <div class="log-panel__body" id="log-body">
+          <div class="log-empty">Click vào bất kỳ element nào ở trên để xem event log...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      GTM Test Page &bull; Container: GTM-MTG77JKJ &bull; Built for testing
+    </footer>
+  </div>
+
+  <script>
+    // Initialize dataLayer
+    window.dataLayer = window.dataLayer || [];
+
+    let eventCount = 0;
+
+    function logEvent(eventName, data) {
+      eventCount++;
+
+      // Push to dataLayer for GTM
+      const payload = {
+        event: eventName,
+        ...data,
+        timestamp: new Date().toISOString()
+      };
+      window.dataLayer.push(payload);
+
+      // Update UI log
+      const logBody = document.getElementById('log-body');
+      const logCount = document.getElementById('log-count');
+
+      // Remove empty message if present
+      const emptyMsg = logBody.querySelector('.log-empty');
+      if (emptyMsg) emptyMsg.remove();
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('vi-VN', { hour12: false });
+
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = `
+        <span class="log-entry__time">${timeStr}</span>&nbsp;&nbsp;
+        <span class="log-entry__event">${eventName}</span>&nbsp;&nbsp;
+        <span class="log-entry__data">${JSON.stringify(data)}</span>
+      `;
+
+      logBody.insertBefore(entry, logBody.firstChild);
+      logCount.textContent = eventCount;
+
+      // Also log to console for debugging
+      console.log('[GTM DataLayer Push]', payload);
+    }
+
+    function clearLog() {
+      const logBody = document.getElementById('log-body');
+      logBody.innerHTML = '<div class="log-empty">Click vào bất kỳ element nào ở trên để xem event log...</div>';
+      eventCount = 0;
+      document.getElementById('log-count').textContent = '0';
+    }
+
+    // Log page load
+    window.addEventListener('DOMContentLoaded', () => {
+      console.log('[GTM] Container GTM-MTG77JKJ initialized');
+      console.log('[GTM] dataLayer:', window.dataLayer);
+    });
+  </script>
+</body>
+</html>
